@@ -1,0 +1,79 @@
+@model LaEconomica.Models.Producto
+@{
+    ViewData["Title"] = Model.Nombre;
+}
+
+<section class="page-header page-header-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-warning text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Productos" asp-action="Index" class="text-warning text-decoration-none">Productos</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">@Model.Nombre</li>
+            </ol>
+        </nav>
+        <h1 class="h2 fw-bold text-white mb-0">Detalle del producto</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-5">
+                <div class="detail-img-wrap">
+                    @if (Model.EnOferta)
+                    {
+                        <span class="badge-offer badge-offer-lg"><i class="bi bi-fire me-1"></i>En oferta</span>
+                    }
+                    <img src="@Model.Imagen" alt="@Model.Nombre" class="img-fluid detail-img" />
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <span class="product-category fs-6">@Model.Categoria</span>
+                <h2 class="display-6 fw-bold mb-3">@Model.Nombre</h2>
+                <p class="lead text-muted">@Model.Descripcion</p>
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="detail-price">Bs @Model.Precio.ToString("0.00")</span>
+                    @if (Model.EnOferta)
+                    {
+                        <span class="text-muted text-decoration-line-through fs-5">Bs @((Model.Precio * 1.15m).ToString("0.00"))</span>
+                        <span class="badge bg-warning text-dark">¡Ahorra 15%!</span>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    @if (Model.Disponible)
+                    {
+                        <span class="badge-available-lg"><i class="bi bi-check-circle-fill me-1"></i>Disponible en tienda</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary"><i class="bi bi-x-circle me-1"></i>Agotado por el momento</span>
+                    }
+                </div>
+
+                <div class="detail-info-box p-4 mb-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-info-circle text-brand me-2"></i>Información del producto</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><strong>Código:</strong> #@Model.Id.ToString("D3")</li>
+                        <li class="mb-2"><strong>Categoría:</strong> @Model.Categoria</li>
+                        <li class="mb-2"><strong>Precio:</strong> Bs @Model.Precio.ToString("0.00")</li>
+                        <li class="mb-0"><strong>Atención:</strong> Venta directa en tienda - Barrio Norte</li>
+                    </ul>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://wa.me/51999888777?text=Hola%20Doña%20Martha,%20quiero%20consultar%20por%20el%20producto:%20@Uri.EscapeDataString(Model.Nombre)" target="_blank" class="btn btn-accent btn-lg px-4">
+                        <i class="bi bi-whatsapp me-2"></i>Consultar por WhatsApp
+                    </a>
+                    <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-brand btn-lg px-4">
+                        <i class="bi bi-arrow-left me-2"></i>Volver al catálogo
+                    </a>
+                </div>
+
+                <p class="text-muted small mt-4 mb-0"><i class="bi bi-truck me-1"></i>Consulta por delivery en el Barrio Norte. <i class="bi bi-shield-check ms-2 me-1"></i>Calidad garantizada por Doña Martha.</p>
+            </div>
+        </div>
+    </div>
+</section>

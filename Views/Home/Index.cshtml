@@ -1,0 +1,210 @@
+@{
+    ViewData["Title"] = "Inicio";
+    var destacados = ViewData["Destacados"] as List<LaEconomica.Models.Producto> ?? new List<LaEconomica.Models.Producto>();
+    var categorias = ViewData["Categorias"] as List<LaEconomica.Models.Categoria> ?? new List<LaEconomica.Models.Categoria>();
+    var ofertas = ViewData["Ofertas"] as List<LaEconomica.Models.Producto> ?? new List<LaEconomica.Models.Producto>();
+}
+
+<section class="hero-banner">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge badge-hero mb-3"><i class="bi bi-stars me-1"></i> Tu tienda de barrio favorita</span>
+                <h1 class="display-4 fw-bold text-white mb-3">Bienvenidos a <span class="text-warning">LA ECONÓMICA</span></h1>
+                <p class="lead text-white-75 mb-4">Todo lo que necesitas para tu hogar, con la calidad y el cariño de siempre. <strong>Al mejor precio del barrio.</strong></p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-accent btn-lg px-4" asp-controller="Productos" asp-action="Index"><i class="bi bi-shop me-2"></i>Ver productos</a>
+                    <a class="btn btn-outline-light btn-lg px-4" href="/promociones-del-mes/barrio-norte"><i class="bi bi-tags me-2"></i>Ver ofertas</a>
+                </div>
+                <div class="d-flex gap-4 mt-4 text-white-75 small">
+                    <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Precios justos</span>
+                    <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Productos frescos</span>
+                    <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Atención cordial</span>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="hero-illustration">
+                    <i class="bi bi-basket2-fill"></i>
+                    <p class="mt-3 mb-0 fw-semibold text-white">Tu despensa completa en un solo lugar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <div class="about-card p-4 p-md-5">
+                    <div class="about-icon mb-3"><i class="bi bi-person-heart"></i></div>
+                    <h2 class="section-title mb-3">La tienda de <span class="text-brand">Doña Martha</span></h2>
+                    <p class="text-muted">Hace más de 15 años, Doña Martha abrió las puertas de <strong>La Económica</strong> con un sueño sencillo: ofrecer a las familias del Barrio Norte productos de primera necesidad a precios justos y con una atención cercana.</p>
+                    <p class="text-muted mb-0">Hoy seguimos creciendo junto a nuestra comunidad, manteniendo ese compromiso de confianza, calidad y ahorro que nos caracteriza. ¡Aquí siempre eres bienvenido!</p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <i class="bi bi-piggy-bank-fill"></i>
+                            <h6>Precios bajos</h6>
+                            <p>Ahorro real para tu bolsillo</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <i class="bi bi-bag-check-fill"></i>
+                            <h6>Variedad</h6>
+                            <p>Todo lo que necesitas en un lugar</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <i class="bi bi-people-fill"></i>
+                            <h6>Atención familiar</h6>
+                            <p>Te atendemos con cariño y respeto</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="feature-box">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <h6>Cerca de ti</h6>
+                            <p>En el corazón del Barrio Norte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-soft">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="section-kicker">Nuestras categorías</span>
+            <h2 class="section-title">Encuentra lo que <span class="text-brand">necesitas</span></h2>
+            <p class="text-muted">Explora nuestras categorías y arma tu despensa fácilmente.</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            @foreach (var cat in categorias)
+            {
+                var icon = cat.Nombre switch
+                {
+                    "Abarrotes" => "bi-basket",
+                    "Lácteos y Huevos" => "bi-egg-fried",
+                    "Limpieza" => "bi-droplet-fill",
+                    "Bebidas y Snacks" => "bi-cup-hot-fill",
+                    _ => "bi-box-seam"
+                };
+                <div class="col-6 col-md-3">
+                    <a class="category-card" asp-controller="Productos" asp-action="Index" asp-route-categoria="@cat.Nombre">
+                        <div class="category-icon"><i class="bi @icon"></i></div>
+                        <h6 class="mb-1">@cat.Nombre</h6>
+                        <p class="small text-muted mb-0">@cat.Descripcion</p>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+            <div>
+                <span class="section-kicker">Lo más pedido</span>
+                <h2 class="section-title mb-0">Productos <span class="text-brand">destacados</span></h2>
+            </div>
+            <a class="btn btn-outline-brand" asp-controller="Productos" asp-action="Index">Ver todo el catálogo <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach (var p in destacados)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="product-img-wrap">
+                            @if (p.EnOferta)
+                            {
+                                <span class="badge-offer"><i class="bi bi-fire me-1"></i>Oferta</span>
+                            }
+                            <img src="@p.Imagen" class="card-img-top product-img" alt="@p.Nombre" loading="lazy" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="product-category">@p.Categoria</span>
+                            <h5 class="card-title product-name">@p.Nombre</h5>
+                            <p class="card-text small text-muted flex-grow-1">@p.Descripcion</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="product-price">Bs @p.Precio.ToString("0.00")</span>
+                                @if (p.Disponible)
+                                {
+                                    <span class="badge-stock"><i class="bi bi-check2"></i> Disponible</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+                            <div class="d-grid gap-2">
+                                <a class="btn btn-brand" asp-controller="Productos" asp-action="Details" asp-route-id="@p.Id"><i class="bi bi-eye me-1"></i>Ver detalle</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="py-5 promo-section">
+    <div class="container">
+        <div class="row align-items-center g-4 mb-4">
+            <div class="col-lg-8">
+                <span class="section-kicker text-warning">Ahorra más</span>
+                <h2 class="section-title text-white">Ofertas <span class="text-warning">especiales</span> del mes</h2>
+                <p class="text-white-75 mb-0">Aprovecha los precios especiales que Doña Martha preparó para los vecinos del Barrio Norte.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-accent btn-lg" href="/promociones-del-mes/barrio-norte"><i class="bi bi-tags me-2"></i>Ver todas las ofertas</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach (var p in ofertas)
+            {
+                <div class="col-md-4">
+                    <div class="card offer-card h-100">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="offer-img">
+                                <img src="@p.Imagen" alt="@p.Nombre" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <span class="badge bg-warning text-dark mb-1">Oferta</span>
+                                <h5 class="mb-1 fw-bold">@p.Nombre</h5>
+                                <p class="small text-muted mb-2">@p.Categoria</p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="product-price">Bs @p.Precio.ToString("0.00")</span>
+                                    <span class="text-muted small text-decoration-line-through">Bs @((p.Precio * 1.15m).ToString("0.00"))</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pt-0 px-3 pb-3">
+                            <a class="btn btn-sm btn-brand w-100" asp-controller="Productos" asp-action="Details" asp-route-id="@p.Id">Aprovechar oferta</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="py-4 bg-warning">
+    <div class="container">
+        <div class="row align-items-center g-3 text-center text-md-start">
+            <div class="col-md-8">
+                <h4 class="mb-1 fw-bold text-dark"><i class="bi bi-whatsapp me-2"></i>¿Quieres hacer tu pedido?</h4>
+                <p class="mb-0 text-dark">Escríbenos o visítanos en el Barrio Norte. ¡Doña Martha te atiende con gusto!</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a class="btn btn-dark btn-lg" asp-controller="Productos" asp-action="Index"><i class="bi bi-cart3 me-2"></i>Ir al catálogo</a>
+            </div>
+        </div>
+    </div>
+</section>
