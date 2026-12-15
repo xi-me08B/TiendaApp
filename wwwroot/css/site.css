@@ -1,0 +1,131 @@
+﻿:root {
+    --economica-green: #1f7a4d;
+    --economica-green-dark: #165c3a;
+    --economica-cream: #f7f8f6;
+    --economica-ink: #1f2d26;
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 16px; }
+}
+
+body {
+    margin-bottom: 0;
+    color: var(--economica-ink);
+    background-color: var(--economica-cream);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-economica {
+    background: linear-gradient(90deg, var(--economica-green-dark), var(--economica-green));
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--economica-green-dark);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.hero-bar {
+    background: var(--economica-green);
+    border-bottom: 4px solid #d6a74a;
+}
+
+.page-title {
+    color: #183b2a;
+    font-weight: 700;
+}
+
+.tracking-wide {
+    letter-spacing: 0.08em;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.table-header-economica th {
+    background-color: #edf5f0;
+    color: #1f4a35;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #cfe3d8;
+    white-space: nowrap;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.badge-categoria {
+    background-color: #e8f3ed;
+    color: #1f6a43;
+    font-weight: 600;
+    padding: 0.5em 0.9em;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.btn-success {
+    background-color: var(--economica-green);
+    border-color: var(--economica-green);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: var(--economica-green-dark);
+    border-color: var(--economica-green-dark);
+}
+
+.btn-outline-success {
+    color: var(--economica-green);
+    border-color: var(--economica-green);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--economica-green);
+    border-color: var(--economica-green);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #8fc2a8;
+    box-shadow: 0 0 0 0.2rem rgba(31, 122, 77, 0.15);
+}
+
+.input-group-text {
+    background-color: #f2f7f4;
+    color: #2d5a43;
+    font-weight: 600;
+}
+
+.footer {
+    font-size: 0.9rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 0.75rem;
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 1.6rem;
+    }
+    .btn-lg {
+        width: 100%;
+    }
+}
